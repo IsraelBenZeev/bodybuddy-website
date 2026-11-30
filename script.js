@@ -65,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const src = $('.step-shot', step);
       const img = document.createElement('img');
       img.className = 'scr' + (i === 0 ? ' is-active' : '');
+      // lazy only so the screens don't compete with the hero on first paint; warmed up right after load (below)
       img.loading = 'lazy';
       if (src.srcset) { img.srcset = src.srcset; img.sizes = src.sizes; }
       img.src = src.getAttribute('src');
@@ -73,20 +74,42 @@ document.addEventListener('DOMContentLoaded', () => {
       screen.appendChild(img);
       return img;
     });
-    return { chapter, steps, stack, current: 0, stepsEl: $('.steps', chapter), phone: $('.phone', chapter), head: $('.chapter-head', chapter) };
+    return { chapter, steps, stack, current: 0, target: 0, stepsEl: $('.steps', chapter), phone: $('.phone', chapter), head: $('.chapter-head', chapter) };
   });
 
-  const show = (c, idx) => {
+  const ready = (img) => img.complete && img.naturalWidth > 0;
+  const swap = (c, idx) => {
     if (idx === c.current) return;
     const prev = c.stack[c.current];
     c.stack.forEach((s) => s.classList.remove('was-active'));
     prev.classList.remove('is-active');
     prev.classList.add('was-active');
     c.stack[idx].classList.add('is-active');
-    c.steps.forEach((s, i) => s.classList.toggle('is-active', i === idx));
     c.current = idx;
     setTimeout(() => { if (c.current === idx) prev.classList.remove('was-active'); }, 950);
   };
+  // the step text follows at once; the screen only changes once its image is decoded,
+  // so a slow network keeps the previous screen up instead of showing an empty phone
+  const show = (c, idx) => {
+    if (idx === c.target) return;
+    c.target = idx;
+    c.steps.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+    const img = c.stack[idx];
+    if (ready(img)) { swap(c, idx); return; }
+    img.loading = 'eager';
+    img.fetchPriority = 'high';
+    const go = () => { if (c.target === idx) swap(c, idx); };
+    (img.decode ? img.decode() : Promise.reject()).then(go, () => img.addEventListener('load', go, { once: true }));
+  };
+
+  // warm every chapter screen once the page has loaded, so they're cached before the reader scrolls to them
+  const warm = () => chapters.forEach((c) => c.stack.forEach((img, i) => {
+    if (i === 0) img.fetchPriority = 'high';
+    img.loading = 'eager';
+  }));
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  if (document.readyState === 'complete') idle(warm);
+  else window.addEventListener('load', () => idle(warm), { once: true });
 
   /* ---------- Reveal ---------- */
   const reveals = [...$$('.reveal'), ...$$('.chapter-head')];

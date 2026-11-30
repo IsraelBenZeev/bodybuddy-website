@@ -10,7 +10,7 @@
 - `canonical`, `robots`, Open Graph, Twitter Card (`summary_large_image`).
 - JSON-LD: `MobileApplication`, `WebSite`, `Organization`.
 - אזור שאלות נפוצות (10 שאלות, אקורדיון `details`) לפני אזור ההורדה, עם JSON-LD מסוג `FAQPage`. אם משהו בתשובות משתנה (מנוי, iOS, הרשמה), לעדכן גם את ה-HTML וגם את ה-JSON-LD.
-- `fetchpriority="low"` ו-`decoding="async"` לתמונות הקיר. תמונות המסכים בפרקים נטענות lazy (`script.js`).
+- `fetchpriority="low"` ו-`decoding="async"` לתמונות הקיר. תמונות המסכים בפרקים נטענות lazy (`script.js`), ומיד אחרי אירוע `load` הן עוברות ל-eager כדי שיהיו מוכנות לפני שגוללים אליהן. מסך הטלפון מתחלף רק אחרי שהתמונה החדשה פוענחה, כך שהטלפון לא נראה ריק ברשת איטית.
 
 ### קבצים ודפים חדשים
 - `robots.txt` (חוסם `/share/` ו-`/privecypolicy/`, מפנה ל-sitemap) ו-`sitemap.xml`.
