@@ -193,6 +193,16 @@ main, header, footer { position: relative; z-index: 1; }
   align-items: center;
 }
 
+/* soft dark scrim behind the hero copy so the text keeps AA contrast over bright spots of the screenshot wall */
+.hero-inner::before {
+  content: "";
+  position: absolute;
+  inset: -24px -48px;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(26, 32, 48, 0.82) 0%, rgba(26, 32, 48, 0.72) 55%, rgba(26, 32, 48, 0) 100%);
+  pointer-events: none;
+}
+
 .hero-logo-wrap { width: clamp(170px, 24vw, 230px); margin-bottom: 26px; transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform 0.6s var(--ease-out); }
 .hero-logo { width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45)); }
 .js .hero-logo { animation: logoIn 1.3s var(--ease-out) 0.15s both; }
