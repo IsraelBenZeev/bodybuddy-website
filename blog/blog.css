@@ -91,7 +91,7 @@ body { overflow-x: clip; }
 
 .article-hero { padding: 48px 0 28px; max-width: 760px; }
 .breadcrumb { font-size: 0.88rem; color: var(--text-2); margin-bottom: 26px; }
-.breadcrumb a { color: var(--green); }
+.breadcrumb a { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
 .breadcrumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .post-section p a, .post-section li a, .summary a { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
 .post-section p a:hover, .post-section li a:hover, .summary a:hover { color: var(--heading); }
@@ -196,7 +196,8 @@ td.num { color: var(--heading); font-weight: 700; font-variant-numeric: tabular-
 .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .related-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: var(--heading); font-weight: 700; line-height: 1.4; transition: border-color 0.3s; }
 .related-card span { color: var(--text-2); font-weight: 400; font-size: 0.82rem; }
-.related-card:hover, .related-card:focus-visible { border-color: var(--green-line); outline: none; }
+.related-card:hover, .related-card:focus-visible { border-color: var(--green-line); }
+.related-card:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
 /* ---------- Article call to action ---------- */
 

@@ -245,6 +245,19 @@
       video.addEventListener('error', showImage);
       media.appendChild(video);
       media.hidden = false;
+      if (!reduced) {
+        // a looping video that starts by itself needs a way to stop it (WCAG 2.2.2)
+        var toggle = el('button', 'video-toggle', 'השהיית הסרטון');
+        toggle.type = 'button';
+        toggle.setAttribute('aria-pressed', 'false');
+        toggle.addEventListener('click', function () {
+          var pause = toggle.getAttribute('aria-pressed') !== 'true';
+          if (pause) video.pause(); else video.play();
+          toggle.setAttribute('aria-pressed', pause ? 'true' : 'false');
+          toggle.textContent = pause ? 'הפעלת הסרטון' : 'השהיית הסרטון';
+        });
+        media.appendChild(toggle);
+      }
     } else {
       showImage();
     }

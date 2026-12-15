@@ -98,9 +98,14 @@ function applyChrome() {
   el('error-text').textContent = s.errorText;
   el('retry-btn').textContent = s.retry;
   el('footer-text').textContent = s.footer;
+  // accessibility chrome follows the document language (WCAG 3.1.2)
+  const skip = el('skip-link'); if (skip) skip.textContent = currentLang === 'he' ? 'דלגו לתוכן הראשי' : 'Skip to main content';
+  const a11y = el('a11y-link'); if (a11y) a11y.textContent = currentLang === 'he' ? 'הצהרת נגישות' : 'Accessibility statement';
 
   el('lang-btn-he').classList.toggle('active', currentLang === 'he');
   el('lang-btn-en').classList.toggle('active', currentLang === 'en');
+  el('lang-btn-he').setAttribute('aria-pressed', String(currentLang === 'he'));
+  el('lang-btn-en').setAttribute('aria-pressed', String(currentLang === 'en'));
 
   DOC_TYPES.forEach((type) => {
     const btn = el(`doc-btn-${type}`);

@@ -1,12 +1,16 @@
 // BodyBuddy — sticky phone chapters, drifting screen wall, scroll-linked details.
 
-// A refresh always opens at the top of the page.
+// A refresh always opens at the top of the page. A direct link to a section (/#faq) is honoured.
+const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+const deepLink = !!location.hash && !(navEntry && navEntry.type === 'reload');
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-window.scrollTo(0, 0);
+if (!deepLink) {
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+}
 
 document.addEventListener('DOMContentLoaded', () => {
-  window.scrollTo(0, 0);
+  if (!deepLink) window.scrollTo(0, 0);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = window.matchMedia('(pointer: fine)').matches;
   const desktop = window.matchMedia('(min-width: 901px)');
@@ -63,6 +67,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const screen = $('.phone-screen', chapter);
     const stack = steps.map((step, i) => {
       const src = $('.step-shot', step);
+      // the inline screenshot is hidden once the sticky phone takes over, and the phone is decorative:
+      // keep the screenshot's description available to screen readers as text in the step
+      if (src && src.alt) {
+        const desc = document.createElement('p');
+        desc.className = 'visually-hidden';
+        desc.textContent = 'צילום מסך: ' + src.alt;
+        $('.step-copy', step).appendChild(desc);
+      }
       const img = document.createElement('img');
       img.className = 'scr' + (i === 0 ? ' is-active' : '');
       // lazy only so the screens don't compete with the hero on first paint; warmed up right after load (below)
