@@ -108,3 +108,6 @@
 }
 .cn-perms ul.cn-no { margin-bottom: 0; }
 .cn-perms .cn-no li::before { border: 0; width: 12px; height: 2px; top: 0.75em; background: #ff8f8f; transform: none; }
+
+.cn-chat-svg { width: 40px; height: 40px; }
+.cn-logo-chat { border-color: rgba(255, 255, 255, 0.14); }
