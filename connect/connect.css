@@ -1,0 +1,110 @@
+/* דף ההסכמה לחיבור צ'אט AI (OAuth של Supabase). אותם צבעים של האתר והאפליקציה. */
+
+.cn-main { min-height: calc(100vh - 60px); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px 64px; }
+.cn-main:focus { outline: none; }
+
+.cn-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 32px 24px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  text-align: center;
+}
+
+/* ---------- החיבור בין הלוגואים ---------- */
+.cn-link { display: flex; align-items: center; justify-content: center; gap: 0; margin: 4px auto 26px; direction: ltr; }
+.cn-logo {
+  flex: none; width: 76px; height: 76px; border-radius: 50%;
+  display: grid; place-items: center; overflow: hidden;
+  background: var(--inner); border: 1px solid var(--line);
+}
+.cn-logo img { width: 46px; height: 46px; object-fit: contain; }
+.cn-logo-chat { font-weight: 700; font-size: 1.5rem; color: #fff; }
+.cn-logo-chat img { width: 100%; height: 100%; object-fit: cover; }
+.cn-logo-bb { border-color: var(--green-line); background: var(--green-soft); }
+
+.cn-wire { position: relative; width: 120px; height: 40px; }
+.cn-wire-line {
+  position: absolute; inset-inline: 6px; top: 50%; height: 0;
+  border-top: 2px dashed rgba(255, 255, 255, 0.22);
+  transition: border-color 0.4s;
+}
+.cn-wire-dot {
+  position: absolute; top: 50%; left: 6px; width: 10px; height: 10px; margin-top: -5px;
+  border-radius: 50%; background: var(--green);
+  animation: cn-travel 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.cn-wire-check {
+  position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 50%; display: grid; place-items: center;
+  background: var(--green); color: var(--bg);
+  transform: scale(0); transition: transform 0.45s var(--ease-out);
+}
+.cn-wire-check svg { width: 20px; height: 20px; }
+.cn-link[data-state="done"] .cn-wire-line { border-top-style: solid; border-color: var(--green); }
+.cn-link[data-state="done"] .cn-wire-dot { display: none; }
+.cn-link[data-state="done"] .cn-wire-check { transform: scale(1); }
+.cn-link[data-state="denied"] .cn-wire-dot { display: none; }
+.cn-link[data-state="denied"] .cn-wire-line { border-color: rgba(255, 255, 255, 0.1); }
+
+@keyframes cn-travel {
+  0% { left: 6px; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: calc(100% - 16px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cn-wire-dot { animation: none; left: calc(50% - 5px); }
+  .cn-wire-check { transition: none; }
+}
+
+/* ---------- טקסט ---------- */
+.cn-title { font-family: var(--font-body); font-weight: 700; color: var(--heading); font-size: 1.55rem; line-height: 1.25; margin-bottom: 8px; }
+.cn-sub { color: var(--text); margin-bottom: 22px; }
+.cn-sub b { color: var(--heading); font-weight: 500; }
+.cn-hint { color: var(--text-2); font-size: 0.875rem; margin-top: 18px; }
+.cn-err { color: #ff8f8f; font-size: 0.9rem; margin: 4px 0 10px; }
+
+/* ---------- כפתורים (outline כמו ActionButton באפליקציה) ---------- */
+.cn-btn-outline { background: var(--green-soft); border-color: var(--green-line); color: var(--green); min-height: 48px; padding: 12px 28px; }
+.cn-btn-outline:hover { background: rgba(150, 200, 40, 0.24); }
+.cn-btn-outline svg { width: 20px; height: 20px; }
+.cn-btn-quiet { background: transparent; border-color: var(--line); color: var(--text); min-height: 48px; padding: 12px 28px; }
+.cn-btn-quiet:hover { border-color: rgba(255, 255, 255, 0.25); color: var(--heading); }
+.cn-full { width: 100%; }
+.btn:disabled { opacity: 0.55; cursor: progress; }
+.btn:focus-visible, .cn-textbtn:focus-visible, .cn-field input:focus-visible { outline: 3px solid var(--heading); outline-offset: 2px; }
+
+.cn-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.cn-actions .btn { flex: 1 1 160px; }
+
+.cn-textbtn { background: none; border: 0; color: var(--green); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 4px; min-height: 32px; }
+
+/* ---------- טופס ---------- */
+.cn-or { display: flex; align-items: center; gap: 12px; color: var(--text-2); font-size: 0.85rem; margin: 20px 0 14px; }
+.cn-or::before, .cn-or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.cn-form { display: grid; gap: 12px; text-align: start; }
+.cn-field { display: grid; gap: 6px; font-size: 0.9rem; color: var(--text); }
+.cn-field input {
+  font: inherit; font-size: 16px; color: var(--heading);
+  background: var(--inner); border: 1px solid var(--line); border-radius: 16px;
+  padding: 12px 14px; min-height: 48px; text-align: left;
+}
+.cn-field input:focus { border-color: var(--green-line); }
+
+/* ---------- הרשאות ---------- */
+.cn-perms { text-align: start; background: var(--inner); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; margin-bottom: 18px; }
+.cn-perms h2 { font-size: 0.95rem; color: var(--heading); font-weight: 500; margin: 0 0 8px; }
+.cn-perms h2 + ul { margin-bottom: 14px; }
+.cn-perms ul { list-style: none; display: grid; gap: 6px; }
+.cn-perms li { position: relative; padding-inline-start: 26px; font-size: 0.93rem; }
+.cn-perms li::before {
+  content: ""; position: absolute; inset-inline-start: 2px; top: 0.45em; width: 14px; height: 8px;
+  border-inline-start: 2px solid var(--green); border-bottom: 2px solid var(--green);
+  transform: rotate(-45deg) scaleX(-1);
+}
+.cn-perms ul.cn-no { margin-bottom: 0; }
+.cn-perms .cn-no li::before { border: 0; width: 12px; height: 2px; top: 0.75em; background: #ff8f8f; transform: none; }
