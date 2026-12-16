@@ -532,7 +532,9 @@ html:not(.js) .chapter { --draw: 1; }
 .btn-store svg { width: 24px; height: 24px; }
 .store-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
 .store-text small { font-size: 0.7rem; font-weight: 400; opacity: 0.85; }
-.btn-disabled { opacity: 0.6; cursor: not-allowed; pointer-events: none; background: var(--surface); border-color: var(--line); color: var(--text-2); }
+/* "coming soon" badge: looks inactive through its muted fill, not through opacity, so its text keeps AA contrast (>= 4.5:1) */
+.btn-disabled { cursor: not-allowed; pointer-events: none; background: var(--surface); border-color: var(--line); color: var(--text-2); }
+.btn-disabled .store-text small { opacity: 1; }
 
 /* ---------- Footer ---------- */
 

@@ -100,7 +100,7 @@
   place-items: center;
   border-radius: 50%;
   border: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--text-2); /* the letters of non-training days are information, so they keep AA contrast (5.66:1) */
   font-weight: 700;
   font-size: 0.95rem;
 }
