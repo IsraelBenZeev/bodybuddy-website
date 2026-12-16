@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var API_BASE = 'https://bodybuddy-server-eta.vercel.app/share';
+  var API_BASE = 'https://api.bodybuddy.fitness/share';
   var PACKAGE = 'com.ibz1330.bodybuddy';
   var PLAY_URL = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
   var WEEK_DAYS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
