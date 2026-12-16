@@ -247,14 +247,19 @@
       media.hidden = false;
       if (!reduced) {
         // a looping video that starts by itself needs a way to stop it (WCAG 2.2.2)
-        var toggle = el('button', 'video-toggle', 'השהיית הסרטון');
+        var toggle = el('button', 'video-toggle');
+        var ICON_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+        var ICON_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
         toggle.type = 'button';
+        toggle.setAttribute('aria-label', 'השהיית הסרטון');
         toggle.setAttribute('aria-pressed', 'false');
+        toggle.innerHTML = ICON_PAUSE;
         toggle.addEventListener('click', function () {
           var pause = toggle.getAttribute('aria-pressed') !== 'true';
           if (pause) video.pause(); else video.play();
           toggle.setAttribute('aria-pressed', pause ? 'true' : 'false');
-          toggle.textContent = pause ? 'הפעלת הסרטון' : 'השהיית הסרטון';
+          toggle.setAttribute('aria-label', pause ? 'הפעלת הסרטון' : 'השהיית הסרטון');
+          toggle.innerHTML = pause ? ICON_PLAY : ICON_PAUSE;
         });
         media.appendChild(toggle);
       }
