@@ -11,6 +11,8 @@
 
   var SUPABASE_URL = 'https://arxscyvqikyjupszspym.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_gwAXrNwZUuYRGm6_t-_0Tw_EMwi45IF';
+  // מה הצ'אט יוכל ומה לא: מגיע מהשרת (נגזר מהכלים הרשומים ב-MCP), כך שהוספת כלי לא דורשת לערוך את הדף
+  var PERMISSIONS_URL = 'https://api.bodybuddy.fitness/mcp-permissions';
 
   // לוגו (simple-icons, CC0) וצבע לצ'אטים מוכרים; צ'אט אחר — הלוגו ששלח או האות הראשונה.
   // הסדר חשוב: Claude Code לפני Claude
@@ -74,6 +76,41 @@
     }
   }
 
+  // ---------- הרשאות: הטקסט מהשרת, עם גיבוי סטטי שכתוב ב-index.html ----------
+  function isTextList(list) {
+    return Array.isArray(list) && list.length > 0 && list.every(function (s) { return typeof s === 'string' && s.trim(); });
+  }
+
+  function fillList(id, items) {
+    var ul = $(id);
+    ul.textContent = '';
+    items.forEach(function (text) {
+      var li = document.createElement('li');
+      li.textContent = text; // textContent ולא innerHTML: הטקסט מגיע מבחוץ
+      ul.appendChild(li);
+    });
+  }
+
+  // לא נכשל לעולם: אם השרת לא עונה או שהתשובה לא תקינה, נשאר הטקסט שכתוב ב-index.html
+  function loadPermissions() {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 3000);
+    return fetch(PERMISSIONS_URL, { signal: ctrl ? ctrl.signal : undefined, credentials: 'omit' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('status ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !isTextList(data.can) || !isTextList(data.cannot)) throw new Error('unexpected shape');
+        fillList('perm-can', data.can);
+        fillList('perm-cannot', data.cannot);
+      })
+      .catch(function (e) { console.warn('[connect] permissions, keeping built-in text', e); })
+      .then(function () { clearTimeout(timer); });
+  }
+
+  var permissionsReady = Promise.resolve();
+
   function busy(btn, on, label) {
     btn.disabled = on;
     btn.setAttribute('aria-busy', on ? 'true' : 'false');
@@ -106,6 +143,7 @@
 
     setClient(d.client);
     $('cn-user').textContent = (session.user && session.user.email) || '';
+    await permissionsReady; // התחיל בטעינת הדף, בדרך כלל כבר הסתיים
     show('v-consent');
   }
 
@@ -147,6 +185,8 @@
       fail('הדף לא נטען עד הסוף. רעננו ונסו שוב.');
       return;
     }
+
+    permissionsReady = loadPermissions(); // במקביל להתחברות, כדי לא להאט את מסך ההסכמה
 
     sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
       auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, autoRefreshToken: true }

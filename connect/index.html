@@ -85,14 +85,16 @@
 
       <div class="cn-perms">
         <h2>אחרי האישור, <span class="cn-client-name">הצ'אט</span> יוכל:</h2>
-        <ul>
+        <!-- הרשימות נטענות מ-https://api.bodybuddy.fitness/mcp-permissions (מקור האמת: bb_mcp/permissions.py בשרת).
+             מה שכתוב כאן הוא רק גיבוי למקרה שהשרת לא עונה; לא צריך לעדכן אותו כשמוסיפים כלי. -->
+        <ul id="perm-can">
           <li>לחפש מאכלים במאגר של BodyBuddy</li>
           <li>להוסיף ארוחות ליומן התזונה שלכם</li>
           <li>לראות את היומן ואת הסיכום היומי מול היעד שלכם</li>
           <li>למחוק רשומה מהיומן, אחרי שתאשרו לו בצ'אט</li>
         </ul>
         <h2>הוא לא יוכל:</h2>
-        <ul class="cn-no">
+        <ul class="cn-no" id="perm-cannot">
           <li>לראות את הסיסמה שלכם או לשנות את פרטי החשבון</li>
         </ul>
       </div>
@@ -102,7 +104,7 @@
         <button type="button" class="btn cn-btn-outline" id="btn-approve">אישור חיבור</button>
         <button type="button" class="btn cn-btn-quiet" id="btn-deny">ביטול</button>
       </div>
-      <p class="cn-hint">אפשר לנתק בכל רגע מהאפליקציה: פרופיל ← חבר לצ'אט AI ← נתק.</p>
+      <p class="cn-hint">אפשר לנתק בכל רגע מהאפליקציה: פרופיל ← חיבור MCP ← נתק.</p>
     </div>
 
     <!-- הצלחה / ביטול -->
