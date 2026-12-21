@@ -64,7 +64,7 @@
 }
 
 .ios-form { display: grid; gap: 18px; }
-.ios-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ios-row { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 14px; }
 .ios-field { display: grid; gap: 7px; min-width: 0; }
 .ios-field label { font-size: 0.9rem; font-weight: 700; color: var(--heading); }
 

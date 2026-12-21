@@ -66,16 +66,10 @@ addEventListener('load',function(){var s=document.createElement('script');s.asyn
               <p class="ios-error" id="firstNameError" hidden>נא למלא שם פרטי</p>
             </div>
             <div class="ios-field">
-              <label for="lastName">שם משפחה</label>
-              <input id="lastName" name="last_name" type="text" autocomplete="family-name" maxlength="60" required>
-              <p class="ios-error" id="lastNameError" hidden>נא למלא שם משפחה</p>
+              <label for="email">מייל</label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="254" required placeholder="name@example.com">
+              <p class="ios-error" id="emailError" hidden>נא למלא כתובת מייל תקינה</p>
             </div>
-          </div>
-
-          <div class="ios-field">
-            <label for="email">מייל</label>
-            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="254" required placeholder="name@example.com">
-            <p class="ios-error" id="emailError" hidden>נא למלא כתובת מייל תקינה</p>
           </div>
 
           <!-- Bot trap: hidden from people and screen readers, bots fill it in -->

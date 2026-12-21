@@ -20,7 +20,6 @@
   var EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[A-Za-z]{2,24}$/;
   var fields = [
     { input: form.first_name, error: 'firstNameError', ok: function (v) { return v.trim().length > 0; } },
-    { input: form.last_name, error: 'lastNameError', ok: function (v) { return v.trim().length > 0; } },
     { input: form.email, error: 'emailError', ok: function (v) { return EMAIL_RE.test(v.trim()); } },
   ];
 
@@ -78,7 +77,6 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         first_name: firstName,
-        last_name: form.last_name.value.trim(),
         email: form.email.value.trim(),
         consent: true,
         source: source,
