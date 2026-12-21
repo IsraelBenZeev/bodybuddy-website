@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<!-- The QR next to the download buttons points here (images/qr-get.svg = https://bodybuddy.fitness/get).
+     Android goes to Google Play, iPhone/iPad to the launch waiting list. When the app is on the App Store,
+     change IOS_URL below and every QR already out there starts sending iPhone users to the store. -->
+<script>
+(function () {
+  // referrer=utm_*: Play Console (Acquisition reports) counts installs that came from the QR
+  var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.ibz1330.bodybuddy&referrer=utm_source%3Dwebsite%26utm_medium%3Dqr';
+  var IOS_URL = '/ios/?src=qr';
+  var ua = navigator.userAgent || '';
+  var isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var target = isIos ? IOS_URL : isAndroid ? PLAY_URL : null;
+  window.__bbTarget = target;
+  window.__bbPlatform = isIos ? 'ios' : isAndroid ? 'android' : 'other';
+  if (target) location.replace(target);
+})();
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S3BT5KTJZK');
+addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-S3BT5KTJZK';document.head.appendChild(s);});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>הורדת BodyBuddy</title>
+<meta name="theme-color" content="#1a2030">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../images/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Karantina:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main id="main-content">
+  <section class="download get-page">
+    <div class="section-inner">
+      <img src="../images/logo-mark.svg" alt="" class="download-mark" width="96" height="94">
+      <h1 class="section-title">מעבירים אתכם לחנות…</h1>
+      <p class="download-sub">אם זה לא קרה לבד, בחרו את הטלפון שלכם:</p>
+      <div class="store-buttons">
+        <a href="https://play.google.com/store/apps/details?id=com.ibz1330.bodybuddy" class="btn btn-store">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.7c-.4.4-.6.9-.6 1.6v15.4c0 .7.2 1.2.6 1.6l.1.1L13 12.2v-.4L3.7 2.6l-.1.1z"/><path d="M16.2 15.4l-3.2-3.2v-.4l3.2-3.2 3.6 2.1c1 .6 1 1.6 0 2.2l-3.6 2.5z" opacity=".75"/><path d="M16.2 15.4L13 12.2 3.7 21.4c.4.4 1 .4 1.7.1l10.8-6.1z"/><path d="M16.2 8.6L5.4 2.5c-.7-.3-1.3-.3-1.7.1L13 12l3.2-3.4z" opacity=".55"/></svg>
+          <span class="store-text"><small>אנדרואיד</small>Google Play</span>
+        </a>
+        <a href="/ios/?src=qr" class="btn btn-store">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.5c0-2.7 2.2-4 2.3-4.1-1.2-1.8-3.2-2-3.9-2-1.6-.2-3.2 1-4 1-.8 0-2.1-1-3.5-1-1.8 0-3.5 1.1-4.4 2.7-1.9 3.3-.5 8.1 1.3 10.8.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.6-.9s2.1.9 3.6.9c1.5 0 2.4-1.3 3.3-2.7.9-1.3 1.3-2.6 1.3-2.7-.1-.1-2.9-1.1-2.9-4.7z"/><path d="M14.3 4.9c.7-.9 1.2-2.1 1.1-3.4-1.1.1-2.4.7-3.1 1.6-.7.8-1.3 2.1-1.1 3.3 1.2.1 2.4-.6 3.1-1.5z"/></svg>
+          <span class="store-text"><small>אייפון: עדכון בהשקה</small>App Store</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

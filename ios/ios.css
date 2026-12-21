@@ -1,0 +1,200 @@
+/* ===== BodyBuddy — iPhone launch waiting list (/ios/) =====
+   Same tokens as style.css: slate ground, one lime, Karantina headings, the real app screens. */
+
+.ios-main {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 16px 96px;
+}
+.ios-main::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(closest-side, rgba(150, 200, 40, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.ios-layout {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.ios-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--green-line);
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.ios-eyebrow svg { width: 16px; height: 16px; }
+
+.ios-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 10vw, 5.6rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: var(--heading);
+  margin: 18px 0 14px;
+  text-wrap: balance;
+}
+.ios-sub { font-size: clamp(1.05rem, 2.2vw, 1.2rem); color: var(--text); max-width: 520px; margin-bottom: 32px; text-wrap: pretty; }
+
+/* ---------- Card + form ---------- */
+
+.ios-card {
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 28px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+}
+
+.ios-form { display: grid; gap: 18px; }
+.ios-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ios-field { display: grid; gap: 7px; min-width: 0; }
+.ios-field label { font-size: 0.9rem; font-weight: 700; color: var(--heading); }
+
+.ios-field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--inner);
+  color: var(--heading);
+  font: 500 1rem var(--font-body);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.ios-field input::placeholder { color: var(--text-2); opacity: 0.7; }
+.ios-field input:hover { border-color: rgba(255, 255, 255, 0.18); }
+.ios-field input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
+.ios-field input[aria-invalid="true"] { border-color: #f87171; }
+.ios-field input[dir="ltr"] { text-align: left; }
+.ios-field input[dir="ltr"]:placeholder-shown { text-align: right; }
+
+.ios-error { color: #fca5a5; font-size: 0.85rem; }
+
+.ios-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.ios-consent {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+  cursor: pointer;
+}
+.ios-consent input { position: absolute; opacity: 0; width: 24px; height: 24px; margin: 0; cursor: pointer; }
+.ios-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 8px;
+  border: 1.5px solid var(--green-line);
+  background: var(--inner);
+  color: var(--bg);
+  transition: background 0.2s, border-color 0.2s;
+}
+.ios-check svg { width: 16px; height: 16px; opacity: 0; transform: scale(0.6); transition: opacity 0.2s, transform 0.3s var(--ease-out); }
+.ios-consent input:checked + .ios-check { background: var(--green); border-color: var(--green); }
+.ios-consent input:checked + .ios-check svg { opacity: 1; transform: none; }
+.ios-consent input:focus-visible + .ios-check { outline: 2px solid var(--green); outline-offset: 3px; }
+.ios-consent input[aria-invalid="true"] + .ios-check { border-color: #f87171; }
+
+.ios-submit { width: 100%; margin-top: 4px; }
+.ios-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(26, 32, 48, 0.3);
+  border-top-color: var(--bg);
+  animation: ios-spin 0.8s linear infinite;
+}
+.ios-submit[aria-busy="true"] { cursor: progress; }
+.ios-submit[aria-busy="true"] .ios-spinner { display: inline-block; }
+@keyframes ios-spin { to { transform: rotate(360deg); } }
+
+.ios-form-error {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+  font-size: 0.9rem;
+}
+.ios-privacy { font-size: 0.8rem; color: var(--text-2); text-align: center; }
+.ios-privacy a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Success ---------- */
+
+.ios-success { text-align: center; padding: 12px 4px; outline: none; }
+.ios-success-mark {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--bg);
+  box-shadow: 0 0 0 10px var(--green-soft);
+  animation: ios-pop 0.6s var(--ease-out);
+}
+.ios-success-mark svg { width: 38px; height: 38px; stroke-dasharray: 24; stroke-dashoffset: 24; animation: ios-draw 0.5s 0.25s var(--ease-out) forwards; }
+.ios-success-title { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--heading); margin-bottom: 10px; }
+.ios-success p { color: var(--text); margin: 0 auto 20px; max-width: 400px; }
+@keyframes ios-pop { from { transform: scale(0.5); opacity: 0; } }
+@keyframes ios-draw { to { stroke-dashoffset: 0; } }
+
+/* ---------- Phones ---------- */
+
+.ios-visual { display: none; }
+
+@media (min-width: 901px) {
+  .ios-main { padding: 72px 24px 120px; }
+  .ios-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .ios-visual { display: block; position: relative; height: 600px; }
+  .ios-phone {
+    position: absolute;
+    width: min(230px, 46%);
+    border-radius: 34px;
+    padding: 8px;
+    background: #0f141f;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.8);
+  }
+  .ios-phone img { width: 100%; height: auto; border-radius: 26px; }
+  /* three screens: nutrition AI in front, the exercise screen and the body map behind it */
+  .ios-phone-front { top: 50px; left: 50%; translate: -50% 0; z-index: 3; }
+  .ios-phone-side { top: 0; left: 0; transform: rotate(-8deg); z-index: 2; opacity: 0.8; }
+  .ios-phone-back { top: 10px; right: 0; transform: rotate(8deg); z-index: 1; opacity: 0.55; }
+}
+
+@media (max-width: 520px) {
+  .ios-card { padding: 22px 18px; border-radius: 22px; }
+  .ios-row { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-success-mark, .ios-success-mark svg, .ios-spinner { animation: none; stroke-dashoffset: 0; }
+}
