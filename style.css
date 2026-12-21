@@ -554,7 +554,7 @@ html:not(.js) .chapter { --draw: 1; }
     border: 1px solid var(--line);
     text-align: right;
   }
-  .store-qr img { width: 150px; height: 150px; border-radius: 16px; box-shadow: 0 0 0 3px var(--green); }
+  .store-qr img { display: block; width: 150px; height: 150px; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 16px; outline: 3px solid var(--green); outline-offset: 0; }
   .store-qr-text { display: grid; gap: 4px; max-width: 250px; }
   .store-qr-text strong { color: var(--heading); font-size: 1.05rem; }
   .store-qr-text span { color: var(--text-2); font-size: 0.9rem; line-height: 1.5; }
