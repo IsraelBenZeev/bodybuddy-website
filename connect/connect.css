@@ -26,7 +26,7 @@
 .cn-logo-chat img { width: 100%; height: 100%; object-fit: cover; }
 .cn-logo-bb { border-color: var(--green-line); background: var(--green-soft); }
 
-.cn-wire { position: relative; width: 120px; height: 40px; }
+.cn-wire { position: relative; width: 140px; height: 40px; }
 .cn-wire-line {
   position: absolute; inset-inline: 6px; top: 50%; height: 0;
   border-top: 2px dashed rgba(255, 255, 255, 0.22);
@@ -63,6 +63,8 @@
 
 /* ---------- טקסט ---------- */
 .cn-title { font-family: var(--font-body); font-weight: 700; color: var(--heading); font-size: 1.55rem; line-height: 1.25; margin-bottom: 8px; }
+/* הכותרת מקבלת פוקוס מהקוד בשביל קוראי מסך, לא כי אפשר ללחוץ עליה */
+.cn-title:focus { outline: none; }
 .cn-sub { color: var(--text); margin-bottom: 22px; }
 .cn-sub b { color: var(--heading); font-weight: 500; }
 .cn-hint { color: var(--text-2); font-size: 0.875rem; margin-top: 18px; }
@@ -74,6 +76,10 @@
 .cn-btn-outline svg { width: 20px; height: 20px; }
 .cn-btn-quiet { background: transparent; border-color: var(--line); color: var(--text); min-height: 48px; padding: 12px 28px; }
 .cn-btn-quiet:hover { border-color: rgba(255, 255, 255, 0.25); color: var(--heading); }
+/* כפתור Google: לבן עם הלוגו הצבעוני, לפי הנחיות המיתוג של Google */
+.cn-btn-google { background: #fff; border-color: #fff; color: #1f1f1f; min-height: 48px; padding: 12px 28px; gap: 12px; }
+.cn-btn-google:hover { background: #eef1f5; }
+.cn-btn-google svg { width: 20px; height: 20px; }
 .cn-full { width: 100%; }
 .btn:disabled { opacity: 0.55; cursor: progress; }
 .btn:focus-visible, .cn-textbtn:focus-visible, .cn-field input:focus-visible { outline: 3px solid var(--heading); outline-offset: 2px; }
@@ -96,18 +102,29 @@
 .cn-field input:focus { border-color: var(--green-line); }
 
 /* ---------- הרשאות ---------- */
-.cn-perms { text-align: start; background: var(--inner); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; margin-bottom: 18px; }
-.cn-perms h2 { font-size: 0.95rem; color: var(--heading); font-weight: 500; margin: 0 0 8px; }
-.cn-perms h2 + ul { margin-bottom: 14px; }
-.cn-perms ul { list-style: none; display: grid; gap: 6px; }
-.cn-perms li { position: relative; padding-inline-start: 26px; font-size: 0.93rem; }
-.cn-perms li::before {
-  content: ""; position: absolute; inset-inline-start: 2px; top: 0.45em; width: 14px; height: 8px;
-  border-inline-start: 2px solid var(--green); border-bottom: 2px solid var(--green);
-  transform: rotate(-45deg) scaleX(-1);
-}
-.cn-perms ul.cn-no { margin-bottom: 0; }
-.cn-perms .cn-no li::before { border: 0; width: 12px; height: 2px; top: 0.75em; background: #ff8f8f; transform: none; }
+.cn-ico { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cn-perms, .cn-cannot { text-align: start; margin-bottom: 20px; }
+.cn-perms h2, .cn-cannot h2 { font-size: 0.95rem; line-height: 1.5; color: var(--text); font-weight: 500; }
+.cn-perms ul, .cn-cannot ul { list-style: none; display: grid; gap: 4px; font-size: 0.94rem; }
+
+.cn-group { border-bottom: 1px solid var(--line); }
+.cn-group summary { display: flex; align-items: center; gap: 12px; min-height: 60px; cursor: pointer; list-style: none; }
+.cn-group summary::-webkit-details-marker { display: none; }
+.cn-group summary:focus-visible { outline: 3px solid var(--heading); outline-offset: 2px; border-radius: 12px; }
+.cn-group-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--green-soft); color: var(--green); }
+.cn-group-title { flex: 1; min-width: 0; color: var(--heading); font-weight: 700; font-size: 1.05rem; }
+.cn-group-access { font-size: 0.875rem; color: #a9b5c4; }
+.cn-group-access.is-write { color: #ffc46b; }
+.cn-chevron { width: 18px; height: 18px; color: #a9b5c4; transition: transform 0.2s; }
+.cn-group[open] .cn-chevron { transform: rotate(180deg); }
+.cn-group ul { padding: 0 52px 16px 0; }
+.cn-group li, .cn-flat li { position: relative; padding-inline-start: 16px; }
+.cn-group li::before, .cn-flat li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.65em; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+.cn-flat { padding-top: 8px; }
+
+.cn-cannot { display: flex; gap: 12px; color: var(--text); }
+.cn-cannot .cn-ico { margin: 2px 10px 0; color: #a9b5c4; }
+@media (prefers-reduced-motion: reduce) { .cn-chevron { transition: none; } }
 
 .cn-chat-svg { width: 40px; height: 40px; }
 .cn-logo-chat { border-color: rgba(255, 255, 255, 0.14); }

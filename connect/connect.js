@@ -11,8 +11,19 @@
 
   var SUPABASE_URL = 'https://arxscyvqikyjupszspym.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_gwAXrNwZUuYRGm6_t-_0Tw_EMwi45IF';
-  // מה הצ'אט יוכל ומה לא: מגיע מהשרת (נגזר מהכלים הרשומים ב-MCP), כך שהוספת כלי לא דורשת לערוך את הדף
-  var PERMISSIONS_URL = 'https://api.bodybuddy.fitness/mcp-permissions';
+  // מה הצ'אט יוכל ומה לא: מגיע מהשרת (נגזר מהכלים הרשומים ב-MCP), כך שהוספת כלי לא דורשת לערוך את הדף.
+  // Production ו-DEV חולקים את אותו Supabase, ולכל אחד רשימת כלים משלו: מציגים את זו של השרת שאליו מתחברים.
+  var PROD_SERVER = 'https://api.bodybuddy.fitness';
+  var DEV_SERVER = 'https://api-dev.bodybuddy.fitness';
+
+  // אייקון לכל תחום הרשאות, לפי המפתח שהשרת שולח (AREAS ב-bb_mcp/permissions.py); מפתח לא מוכר מקבל את other
+  var AREA_ICONS = {
+    nutrition: 'M7 3v7a3 3 0 0 0 6 0V3M10 3v18M18 21v-7h-3V8c0-3 1.5-5 3-5z',
+    workouts: 'M3 9.5v5M6 6.5v11M18 6.5v11M21 9.5v5M6 12h12',
+    body: 'M4 20L20 4M4 20l-1-4M4 20l4 1M20 4l-4-1M20 4l1 4M9 12l3 3M12 9l3 3',
+    profile: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6 8-6s8 2 8 6',
+    other: 'M12 5v14M5 12h14'
+  };
 
   // לוגו (simple-icons, CC0) וצבע לצ'אטים מוכרים; צ'אט אחר — הלוגו ששלח או האות הראשונה.
   // הסדר חשוב: Claude Code לפני Claude
@@ -81,8 +92,13 @@
     return Array.isArray(list) && list.length > 0 && list.every(function (s) { return typeof s === 'string' && s.trim(); });
   }
 
-  function fillList(id, items) {
-    var ul = $(id);
+  function isGroupList(groups) {
+    return Array.isArray(groups) && groups.length > 0 && groups.every(function (g) {
+      return g && typeof g.title === 'string' && g.title.trim() && isTextList(g.items);
+    });
+  }
+
+  function fillList(ul, items) {
     ul.textContent = '';
     items.forEach(function (text) {
       var li = document.createElement('li');
@@ -91,25 +107,89 @@
     });
   }
 
+  function icon(d, className) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', className);
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function span(className, text) {
+    var el = document.createElement('span');
+    el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  // תחום אחד: שורה עם שם וסוג גישה, שנפתחת לפירוט
+  function groupRow(group, open) {
+    var details = document.createElement('details');
+    details.className = 'cn-group';
+    details.open = open;
+    var summary = document.createElement('summary');
+    var badge = span('cn-group-icon');
+    var known = Object.prototype.hasOwnProperty.call(AREA_ICONS, group.key);
+    badge.appendChild(icon(AREA_ICONS[known ? group.key : 'other'], 'cn-ico'));
+    summary.appendChild(badge);
+    summary.appendChild(span('cn-group-title', group.title));
+    // רק "read" מפורש מוצג כקריאה בלבד; כל ערך אחר נחשב לגישה שמשנה נתונים
+    var readOnly = group.access === 'read';
+    summary.appendChild(span('cn-group-access' + (readOnly ? '' : ' is-write'), readOnly ? 'קריאה בלבד' : 'קריאה ושינוי'));
+    summary.appendChild(icon('M6 9l6 6 6-6', 'cn-ico cn-chevron'));
+    details.appendChild(summary);
+    var ul = document.createElement('ul');
+    fillList(ul, group.items);
+    details.appendChild(ul);
+    return details;
+  }
+
+  function showPermissions(data) {
+    var box = $('perm-groups');
+    box.textContent = '';
+    if (isGroupList(data.groups)) {
+      data.groups.forEach(function (g, i) { box.appendChild(groupRow(g, i === 0)); });
+    } else {
+      // שרת שעוד לא מחלק לתחומים: אותה רשימה, שטוחה
+      var ul = document.createElement('ul');
+      ul.className = 'cn-flat';
+      fillList(ul, data.can);
+      box.appendChild(ul);
+    }
+    fillList($('perm-cannot'), data.cannot);
+  }
+
+  // לאיזה שרת הבקשה מיועדת. הכתובת של הדף זהה בשניהם, לכן שואלים את Supabase. כל ספק או שגיאה = Production
+  async function requestedServer() {
+    try {
+      var res = await sb.rpc('get_mcp_request_server', { p_authorization_id: authorizationId });
+      if (res.error) throw res.error;
+      if (res.data && new URL(res.data).origin === DEV_SERVER) return DEV_SERVER;
+    } catch (e) { console.warn('[connect] server lookup, using production', e); }
+    return PROD_SERVER;
+  }
+
   // לא נכשל לעולם: אם השרת לא עונה או שהתשובה לא תקינה, נשאר הטקסט שכתוב ב-index.html
-  function loadPermissions() {
+  async function loadPermissions() {
+    var server = await requestedServer();
     var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 3000);
-    return fetch(PERMISSIONS_URL, { signal: ctrl ? ctrl.signal : undefined, credentials: 'omit' })
+    return fetch(server + '/mcp-permissions', { signal: ctrl ? ctrl.signal : undefined, credentials: 'omit' })
       .then(function (res) {
         if (!res.ok) throw new Error('status ' + res.status);
         return res.json();
       })
       .then(function (data) {
         if (!data || !isTextList(data.can) || !isTextList(data.cannot)) throw new Error('unexpected shape');
-        fillList('perm-can', data.can);
-        fillList('perm-cannot', data.cannot);
+        showPermissions(data);
       })
       .catch(function (e) { console.warn('[connect] permissions, keeping built-in text', e); })
       .then(function () { clearTimeout(timer); });
   }
-
-  var permissionsReady = Promise.resolve();
 
   function busy(btn, on, label) {
     btn.disabled = on;
@@ -127,6 +207,7 @@
 
   async function loadConsent(session) {
     show('v-loading');
+    var permissionsReady = loadPermissions(); // במקביל לפרטי הבקשה, כדי לא להאט את מסך ההסכמה
     var res = await sb.auth.oauth.getAuthorizationDetails(authorizationId);
     if (res.error || !res.data) {
       console.error('[connect] details', res.error);
@@ -143,7 +224,7 @@
 
     setClient(d.client);
     $('cn-user').textContent = (session.user && session.user.email) || '';
-    await permissionsReady; // התחיל בטעינת הדף, בדרך כלל כבר הסתיים
+    await permissionsReady;
     show('v-consent');
   }
 
@@ -185,8 +266,6 @@
       fail('הדף לא נטען עד הסוף. רעננו ונסו שוב.');
       return;
     }
-
-    permissionsReady = loadPermissions(); // במקביל להתחברות, כדי לא להאט את מסך ההסכמה
 
     sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
       auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, autoRefreshToken: true }
